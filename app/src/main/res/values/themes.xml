@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema principal de la aplicación -->
+    <style name="Theme.Jompare" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Color principal para botones y elementos activos (Azul Principal) -->
+        <item name="colorPrimary">@color/blue_main</item>
+        <item name="colorOnPrimary">@color/white</item>
 
-    <style name="Theme.Jompare" parent="android:Theme.Material.Light.NoActionBar" />
+        <!-- Color secundario (Azul Claro) -->
+        <item name="colorSecondary">@color/blue_light</item>
+        <item name="colorOnSecondary">@color/gray_dark</item>
+
+        <!-- Fondo principal de las pantallas (Blanco) -->
+        <item name="android:windowBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/gray_dark</item>
+
+        <!-- Fondos secundarios (Gris Claro) -->
+        <item name="colorSurfaceVariant">@color/gray_light</item>
+        <item name="colorOnSurfaceVariant">@color/gray_dark</item>
+    </style>
 </resources>
