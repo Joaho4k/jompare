@@ -39,4 +39,18 @@ La aplicación está construida siguiendo las guías oficiales de Google, implem
 * **Control de Versiones:** Git & [GitHub](https://github.com/) para el alojamiento y gestión del código fuente.
 
 ---
+
+## 🚀 Funcionalidades Implementadas
+
+Actualmente, el sistema de autenticación de **Jompare** se encuentra 100% operativo y cuenta con las siguientes características:
+
+* **Pantalla de Login (`LoginActivity`):** Interfaz moderna diseñada con componentes de Material 3, esquinas redondeadas (`10dp`) y colores corporativos personalizados.
+* **Pantalla de Registro (`RegisterActivity`):** Formulario dinámico que permite la creación de nuevas cuentas de usuario de forma local.
+* **Base de Datos Local (Room Database):** Persistencia de datos segura utilizando un motor SQLite interno. Estructurado mediante Entidades, DAO y Base de Datos para evitar el uso de datos simulados o *hardcodeados*.
+* **Validaciones en Tiempo Real:** Control estricto de errores mediante expresiones regulares (`Regex`) para el formato de correo electrónico y validación de longitud mínima (6 caracteres) para contraseñas, desplegando alertas visuales directas con `setError()`.
+* **Navegación Segura:** Implementación de banderas de control de tareas (`FLAG_ACTIVITY_NEW_TASK` y `FLAG_ACTIVITY_CLEAR_TASK`) al iniciar sesión. Esto destruye la pila de navegación (*backstack*), impidiendo que el usuario regrese a las pantallas de login al usar el botón "Atrás" del dispositivo.
+
+### 📸 Captura de la Aplicación
+<img width="385" height="808" alt="Captura de pantalla 2026-06-26 073532" src="https://github.com/user-attachments/assets/076c7aaa-3b4e-4909-bf8e-ff6822918483" />
+
 *Desarrollado con fines académicos y de ingeniería de software - 2026.*
