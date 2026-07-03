@@ -52,5 +52,50 @@ Actualmente, el sistema de autenticación de **Jompare** se encuentra 100% opera
 
 ### 📸 Captura de la Aplicación
 <img width="385" height="808" alt="Captura de pantalla 2026-06-26 073532" src="https://github.com/user-attachments/assets/076c7aaa-3b4e-4909-bf8e-ff6822918483" />
+🔔 Notificaciones Locales (WorkManager)
+
+La aplicación implementa notificaciones locales utilizando WorkManager, lo que permite ejecutar tareas en segundo plano de forma confiable incluso si la aplicación está cerrada.
+
+📌 Funcionamiento
+Al abrir la aplicación se programa una tarea diferida.
+WorkManager ejecuta un Worker que genera una notificación.
+Se utiliza NotificationChannel para compatibilidad con Android 8+.
+En Android 13+ se solicita el permiso POST_NOTIFICATIONS.
+📌 Propósito
+
+Recordar al usuario que puede volver a la aplicación para revisar y comparar nuevos celulares registrados en la base de datos local.
+
+🔄 Flujo de datos en la aplicación
+UI (Activities / RecyclerView)
+        ↓
+ViewModel
+        ↓
+Repository
+        ↓
+Room Database (DAO)
+        ↓
+SQLite Local Storage
+🧪 Cómo probar la aplicación
+Abrir la aplicación en el emulador o dispositivo físico.
+Registrar un usuario nuevo.
+Iniciar sesión con las credenciales creadas.
+Agregar un nuevo teléfono con sus especificaciones.
+Verificar que aparece en la lista principal.
+Editar un teléfono tocando un elemento del listado.
+Eliminar un teléfono manteniéndolo presionado.
+Esperar la notificación programada del sistema.
+Verificar persistencia de datos al reiniciar la app.
+📂 Control de Versiones
+
+El proyecto fue gestionado utilizando Git y GitHub, con commits separados por funcionalidad:
+
+Implementación de autenticación
+Desarrollo del CRUD completo
+Integración de RecyclerView
+Implementación de notificaciones locales
+Documentación del proyecto
+🎯 Conclusión
+
+Jompare demuestra la implementación de una arquitectura moderna en Android utilizando Room y MVVM, integrando funcionalidades completas de gestión de datos locales, validación de formularios y notificaciones, garantizando una experiencia de usuario fluida y completamente offline.
 
 *Desarrollado con fines académicos y de ingeniería de software - 2026.*
