@@ -1,0 +1,80 @@
+package com.example.jompare;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+public class CelularAdapter extends RecyclerView.Adapter<CelularAdapter.ViewHolder> {
+
+    private List<Celular> lista;
+
+    public interface OnItemClickListener{
+        void onItemClick(Celular celular);
+        void onItemLongClick(Celular celular);
+    }
+
+    private OnItemClickListener listener;
+
+    public CelularAdapter(List<Celular> lista, OnItemClickListener listener){
+        this.lista = lista;
+        this.listener = listener;
+    }
+
+    @NonNull
+    @Override
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType){
+
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_celular,parent,false);
+
+        return new ViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder,int position){
+
+        Celular celular = lista.get(position);
+
+        holder.marcaModelo.setText(celular.getMarca()+" "+celular.getModelo());
+        holder.procesador.setText("Procesador: "+celular.getProcesador());
+        holder.ram.setText("RAM: "+celular.getRam());
+        holder.almacenamiento.setText("Almacenamiento: "+celular.getAlmacenamiento());
+
+        holder.itemView.setOnClickListener(v ->
+                listener.onItemClick(celular));
+
+        holder.itemView.setOnLongClickListener(v ->{
+            listener.onItemLongClick(celular);
+            return true;
+        });
+
+    }
+
+    @Override
+    public int getItemCount(){
+        return lista.size();
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder{
+
+        TextView marcaModelo;
+        TextView procesador;
+        TextView ram;
+        TextView almacenamiento;
+
+        public ViewHolder(@NonNull View itemView){
+            super(itemView);
+
+            marcaModelo=itemView.findViewById(R.id.txtMarcaModelo);
+            procesador=itemView.findViewById(R.id.txtProcesador);
+            ram=itemView.findViewById(R.id.txtRam);
+            almacenamiento=itemView.findViewById(R.id.txtAlmacenamiento);
+        }
+    }
+}
