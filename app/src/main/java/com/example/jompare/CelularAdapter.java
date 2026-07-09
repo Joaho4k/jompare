@@ -9,10 +9,12 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public class CelularAdapter extends RecyclerView.Adapter<CelularAdapter.ViewHolder> {
 
     private List<Celular> lista;
+    private List<Celular> listaCompleta;
 
     public interface OnItemClickListener{
         void onItemClick(Celular celular);
@@ -22,8 +24,11 @@ public class CelularAdapter extends RecyclerView.Adapter<CelularAdapter.ViewHold
     private OnItemClickListener listener;
 
     public CelularAdapter(List<Celular> lista, OnItemClickListener listener){
+
         this.lista = lista;
         this.listener = listener;
+        this.listaCompleta = new ArrayList<>(lista);
+
     }
 
     @NonNull
@@ -76,5 +81,36 @@ public class CelularAdapter extends RecyclerView.Adapter<CelularAdapter.ViewHold
             ram=itemView.findViewById(R.id.txtRam);
             almacenamiento=itemView.findViewById(R.id.txtAlmacenamiento);
         }
+    }
+    public void filtrar(String texto){
+
+        lista.clear();
+
+        if(texto.isEmpty()){
+
+            lista.addAll(listaCompleta);
+
+        }else{
+
+            texto = texto.toLowerCase();
+
+            for(Celular celular : listaCompleta){
+
+                if(celular.getMarca().toLowerCase().contains(texto)
+                        || celular.getModelo().toLowerCase().contains(texto)
+                        || celular.getProcesador().toLowerCase().contains(texto)
+                        || celular.getRam().toLowerCase().contains(texto)
+                        || celular.getAlmacenamiento().toLowerCase().contains(texto)){
+
+                    lista.add(celular);
+
+                }
+
+            }
+
+        }
+
+        notifyDataSetChanged();
+
     }
 }
