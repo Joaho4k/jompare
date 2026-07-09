@@ -99,4 +99,115 @@ Documentación del proyecto
 
 Jompare demuestra la implementación de una arquitectura moderna en Android utilizando Room y MVVM, integrando funcionalidades completas de gestión de datos locales, validación de formularios y notificaciones, garantizando una experiencia de usuario fluida y completamente offline.
 
+---
+
+# 🔍 Buscador de Celulares
+
+Jompare incorpora un buscador dinámico que permite localizar teléfonos por marca o modelo en tiempo real.
+
+### Características
+- Búsqueda instantánea mientras el usuario escribe.
+- Filtrado por marca.
+- Filtrado por modelo.
+- Actualización automática del RecyclerView.
+- Compatible con todos los teléfonos almacenados en Room Database.
+
+---
+
+# ⚖️ Comparación de Celulares
+
+Una de las funcionalidades principales de Jompare es la comparación de dos dispositivos móviles.
+
+### Funcionalidades
+
+- Selección de dos celulares desde la lista principal.
+- Comparación lado a lado.
+- Visualización de imágenes según la marca del dispositivo.
+- Comparación de:
+  - Marca
+  - Modelo
+  - Procesador
+  - Memoria RAM
+  - Almacenamiento
+- Resaltado automático de la mejor memoria RAM.
+- Resaltado automático del mayor almacenamiento.
+- Selección automática del ganador según las especificaciones técnicas.
+
+---
+
+# 🖼️ Imágenes por Marca
+
+La aplicación muestra automáticamente una imagen representativa de la marca del celular durante la comparación.
+
+Marcas soportadas:
+
+- Samsung
+- Apple
+- Google
+- Xiaomi
+- Motorola
+- OnePlus
+- Honor
+- Oppo
+- Realme
+- Vivo
+- Nothing
+
+En caso de que la marca no exista, la aplicación utiliza una imagen predeterminada.
+
+---
+
+# 🏆 Sistema de Evaluación
+
+Durante la comparación, Jompare calcula automáticamente un ganador utilizando un sistema de puntuación.
+
+Actualmente se consideran los siguientes criterios:
+
+- Mayor memoria RAM.
+- Mayor capacidad de almacenamiento.
+- Procesadores de gama alta (Snapdragon Elite, Snapdragon Gen 3/4, Apple A18).
+
+Al finalizar la comparación, la aplicación muestra automáticamente el dispositivo ganador o indica si existe un empate.
+
+---
+
+# 📸 Capturas Actualizadas
+
+Agregar las siguientes capturas del funcionamiento de la aplicación:
+
+- Pantalla de Login.
+- Pantalla de Registro.
+- Pantalla principal.
+- Buscador funcionando.
+- Agregar celular.
+- Editar celular.
+- Eliminar celular (AlertDialog).
+- Comparación entre dos celulares.
+- Resultado del ganador.
+- Notificación local.
+
+---
+
+# 🚀 Funcionalidades Finales
+
+Actualmente Jompare incorpora:
+
+- ✅ Inicio de sesión.
+- ✅ Registro de usuarios.
+- ✅ Base de datos Room.
+- ✅ CRUD completo.
+- ✅ RecyclerView.
+- ✅ Buscador en tiempo real.
+- ✅ Comparación entre celulares.
+- ✅ Imágenes por marca.
+- ✅ Selección automática del ganador.
+- ✅ Notificaciones locales mediante WorkManager.
+- ✅ Persistencia completa de datos.
+- ✅ Diseño basado en Material Design 3.
+
+## 🎯 Conclusión
+
+Jompare es una aplicación Android desarrollada bajo una arquitectura por capas utilizando Room Database para la persistencia local de datos y Material Design 3 para la interfaz de usuario. El proyecto implementa autenticación, operaciones CRUD completas, búsqueda dinámica, comparación inteligente de teléfonos móviles, notificaciones locales mediante WorkManager y almacenamiento completamente offline. Estas funcionalidades permiten ofrecer una experiencia de usuario moderna y facilitan la comparación de dispositivos móviles de forma rápida e intuitiva.
+
+
 *Desarrollado con fines académicos y de ingeniería de software - 2026.*
